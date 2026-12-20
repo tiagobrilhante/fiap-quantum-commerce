@@ -4,6 +4,8 @@ MBA em AI Engineering e Multi-Agents (FIAP, turma 2AIER), disciplina Tools, Auto
 
 Grupo: Tenho medo de grupos (identificador na API: `grupo-TenhoMedoDeGrupos`).
 
+Repositório: https://github.com/tiagobrilhante/fiap-quantum-commerce
+
 | Integrante | RM |
 |---|---|
 | Tiago da Silva Brilhante | 373145 |
