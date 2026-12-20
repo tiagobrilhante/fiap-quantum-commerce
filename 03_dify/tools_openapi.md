@@ -67,3 +67,31 @@ paths:
         "200":
           description: Resultado da policy
 ```
+
+## quantum_delivery_falha (só para o teste do cenário 5)
+
+Tool de teste com o mesmo nome de operação da consulta, apontando para o endpoint do laboratório que sempre devolve erro 500. Não faz parte do agente publicado. No teste, ela substitui a `quantum_delivery` no rascunho do agente para mostrar o que ele faz quando a logística está fora do ar.
+
+```yaml
+openapi: 3.0.0
+info:
+  title: quantum_delivery_falha
+  version: 1.0.0
+servers:
+  - url: https://br-dry-lab-bcpu7pz1-quantumapi.compute.c-16.us-east-1.aws.neon.tech/api/v1
+paths:
+  /lab/error:
+    get:
+      operationId: get_delivery_status
+      summary: Consulta o status real da entrega de um pedido. Use antes de falar de atraso ou de cupom.
+      parameters:
+        - name: order_id
+          in: query
+          required: true
+          description: Numero do pedido no formato ORD-2026-00000
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Dados da entrega
+```

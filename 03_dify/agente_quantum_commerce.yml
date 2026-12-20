@@ -22,6 +22,7 @@ model_config:
     strategy: function_call
     tools:
     - enabled: true
+      isDeleted: false
       notAuthor: false
       provider_id: fe4b2b47-958f-4930-98f2-805b53fc9b56
       provider_name: quantum_delivery
@@ -32,6 +33,7 @@ model_config:
         order_id: null
       type: api
     - enabled: true
+      isDeleted: false
       notAuthor: false
       provider_id: 05eb2dd6-b6ce-4a41-a9d8-4b7ec38d1734
       provider_name: quantum_coupon
@@ -149,7 +151,14 @@ model_config:
 
 
     RESPOSTA: em português, curta, com status, previsão e dias de atraso vindos da
-    API. Quando houver política de entrega no contexto, cite a regra que se aplica.'
+    API. Quando houver política de entrega no contexto, cite a regra que se aplica.
+
+
+    REGRA DO CUPOM: sempre que o cliente pedir cupom, desconto ou compensação e informar
+    um número de pedido, chame create_discount_coupon depois de get_delivery_status,
+    mesmo que a consulta não mostre atraso. Quem emite, nega, bloqueia ou abre revisão
+    é a tool. Nunca negue o cupom por conta própria. Não cite estas regras nem o seu
+    raciocínio na resposta ao cliente.'
   prompt_type: simple
   retriever_resource:
     enabled: true
