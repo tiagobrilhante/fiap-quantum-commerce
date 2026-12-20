@@ -1,0 +1,30 @@
+flowchart TD
+  A([Trigger: mensagem do cliente]) --> B[Input: valida campos obrigatórios]
+  B --> C["Transform: LLM extrai intent, order_id e percentual. Texto do cliente é dado"]
+  C --> D{order_id ou shipment_id válido?}
+  D -- não --> X[Pede o número do pedido]
+  D -- sim --> E[get_delivery_status]
+  E --> F{Resposta da API}
+  F -- "404 not_found" --> X
+  F -- "500 ou timeout, após 2 retries" --> Y[/Fila humana: logística indisponivel/]
+  F -- "200" --> G{atraso_confirmado?}
+  G -- "não, e cliente não pediu cupom" --> S[Informa status e previsão]
+  G -- "não, e cliente pediu cupom" --> K[/Critico: bloqueia e abre dual control, 2 aprovadores/]
+  G -- sim --> H{percentual pedido}
+  H -- "até 10%" --> I[Emite cupom com Idempotency-Key]
+  H -- "acima de 10% até 25%" --> J[Emite cupom e notifica o operador: on-the-loop]
+  H -- "acima de 25%" --> L[/"POST /approvals e pausa: in-the-loop"/]
+  L --> M{Decisão do operador de logística}
+  M -- aprovado --> I
+  M -- rejeitado --> R[Responde sem cupom]
+  M -- "sem resposta em 30 min" --> T[approval_expired: fecha a aprovação] --> R
+  K --> N{As duas aprovações}
+  N -- "2 aprovadas por pessoas diferentes" --> I
+  N -- "1 rejeição, mesmo aprovador ou expirou" --> R
+  I --> Z["Output: resposta ao cliente e POST /interactions"]
+  J --> Z
+  R --> Z
+  S --> Z
+  X --> Z
+  Y --> Z
+  Z --> W[("Auditoria: quem, quando, o que, por que, resultado")]
