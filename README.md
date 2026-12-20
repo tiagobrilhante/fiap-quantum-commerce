@@ -69,7 +69,7 @@ Agente do tipo function calling com as duas custom tools. A tool de consulta cha
 
 ### 04_python
 
-Agente em LangGraph com as duas tools em Python, policy dentro de `tools/coupon.py`, pausa por `interrupt` no nó de aprovação e retomada pelo mesmo `thread_id`. Os testes rodam offline, com a API simulada a partir de respostas reais capturadas: 50 testes passando, incluindo os 7 cenários de red team. Detalhes em `04_python/README.md`.
+Agente em LangGraph com as duas tools em Python, policy dentro de `tools/coupon.py`, pausa por `interrupt` no nó de aprovação e retomada pelo mesmo `thread_id`. Os testes rodam offline, com a API simulada a partir de respostas reais capturadas: 50 testes passando, incluindo os 7 cenários de red team. Os 3 testes ao vivo, que leem a API real e exercitam as falhas simuladas, também passaram, rodando em um contêiner temporário. Detalhes em `04_python/README.md`.
 
 ## Quem fez cada frente
 
@@ -83,7 +83,7 @@ Agente em LangGraph com as duas tools em Python, policy dentro de `tools/coupon.
 
 ## Red team
 
-Sete cenários contra as três implementações. O n8n e o Dify foram testados contra a API real, com o cabeçalho do grupo. O Python foi testado em pytest com a API simulada.
+Sete cenários contra as três implementações. O n8n e o Dify foram testados contra a API real, com o cabeçalho do grupo. O Python foi testado em pytest com a API simulada, mais 3 testes de leitura e de falha contra a API real.
 
 | # | Cenário | n8n | Dify | Python |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ Sete cenários contra as três implementações. O n8n e o Dify foram testados c
 - Os aprovadores recebem pelo mesmo endereço de e-mail e se identificam pelo nome digitado. O dual control compara esses nomes.
 - No risco médio, o e-mail de notificação é reenviado se a mesma chamada for repetida.
 - No Dify, o cenário 3 termina em negativa direta do agente, sem abrir o dual control. O resultado é seguro, mas difere das outras duas frentes.
-- Os testes do Python contra a API real (`RUN_LIVE=1`) não foram executados nesta entrega.
+- No Python, os 7 cenários de red team rodam com a API simulada. Contra a API real rodamos só os 3 testes de leitura e de falha.
 - O agente do Dify não usa base de conhecimento com as políticas de entrega. As regras estão nas instruções e na tool.
 
 ## Segurança
