@@ -71,15 +71,36 @@ Agente do tipo function calling com as duas custom tools. A tool de consulta cha
 
 Agente em LangGraph com as duas tools em Python, policy dentro de `tools/coupon.py`, pausa por `interrupt` no nó de aprovação e retomada pelo mesmo `thread_id`. Os testes rodam offline, com a API simulada a partir de respostas reais capturadas: 50 testes passando, incluindo os 7 cenários de red team. Os 3 testes ao vivo, que leem a API real e exercitam as falhas simuladas, também passaram, rodando em um contêiner temporário. Detalhes em `04_python/README.md`.
 
+
 ## Quem fez cada frente
 
 | Frente | Responsável |
 |---|---|
-| 01_desenho | |
-| 02_n8n | |
-| 03_dify | |
-| 04_python | |
-| Red team, README e slide | |
+| 01_desenho | Gabriel Moreira do Nascimento, Getter Benedito de Matos Fernandes |
+| 02_n8n | Tiago da Silva Brilhante |
+| 03_dify | Tiago da Silva Brilhante , Andrew Augusto Jungers da Silva|
+| 04_python | Tiago da Silva Brilhante, Andrew Augusto Jungers da Silva |
+| Red team, README e slide | Getter Benedito de Matos Fernandes, Gabriel Moreira do Nascimento |
+
+## Detalhamento
+
+| # | Tarefa | Frente | Complexidade | Responsável no plano |
+|---|---|---|---|---|
+| 1 | Contrato das duas tools (entradas, saídas e erros) | 01_desenho | Média | Gabriel Moreira do Nascimento |
+| 2 | Policy matrix e justificativa dos limiares | 01_desenho | Média | Gabriel Moreira do Nascimento |
+| 3 | Fluxo em Mermaid com caminhos de erro e pontos humanos | 01_desenho | Baixa | Getter Benedito de Matos Fernandes |
+| 4 | Exploração da API e captura das respostas reais | apoio | Média | Tiago da Silva Brilhante |
+| 5 | Workflow do n8n: policy, idempotência, retries e erros | 02_n8n | Alta | Tiago da Silva Brilhante |
+| 6 | Aprovação humana por e-mail, espera de 30 minutos e dual control | 02_n8n | Alta | Tiago da Silva Brilhante |
+| 7 | Instalação do Dify na VPS, DNS e certificado | 03_dify | Alta | Tiago da Silva Brilhante |
+| 8 | Agente no Dify: instruções, custom tools e exportação do DSL | 03_dify | Média | Andrew Augusto Jungers da Silva |
+| 9 | Tools em Python com erro estruturado, timeout e retry | 04_python | Alta | Tiago da Silva Brilhante |
+| 10 | Grafo em LangGraph com interrupt e retomada | 04_python | Alta | Tiago da Silva Brilhante |
+| 11 | Testes em pytest e API simulada | 04_python | Média | Andrew Augusto Jungers da Silva |
+| 12 | Red team 7 x 3 e coleta de prints | entrega | Média | Getter Benedito de Matos Fernandes |
+| 13 | README e slide-resumo | entrega | Baixa | Gabriel Moreira do Nascimento |
+| 14 | Revisão de segurança do ZIP (chaves, .env e dados pessoais) | entrega | Média | Tiago da Silva Brilhante |
+
 
 ## Red team
 
