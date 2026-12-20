@@ -1,0 +1,29 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	classify(classify)
+	get_delivery(get_delivery)
+	plan_coupon(plan_coupon)
+	approval(approval)
+	execute_coupon(execute_coupon)
+	respond(respond)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> classify;
+	approval -. &nbsp;sim&nbsp; .-> execute_coupon;
+	approval -. &nbsp;nao&nbsp; .-> respond;
+	classify --> get_delivery;
+	execute_coupon --> respond;
+	get_delivery -. &nbsp;ok&nbsp; .-> plan_coupon;
+	get_delivery -. &nbsp;erro&nbsp; .-> respond;
+	plan_coupon -. &nbsp;alto&nbsp; .-> approval;
+	plan_coupon -. &nbsp;baixo&nbsp; .-> execute_coupon;
+	plan_coupon -. &nbsp;bloqueado&nbsp; .-> respond;
+	respond --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
