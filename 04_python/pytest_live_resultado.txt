@@ -1,0 +1,9 @@
+Comando: RUN_LIVE=1 pytest -m live -s
+Ambiente: contêiner python:3.12-slim, Python 3.12.16, pytest 9.2.0
+Data: 2026-12-20
+
+collected 53 items / 50 deselected / 3 selected
+
+tests/test_live.py ...
+
+3 passed, 50 deselected in 17.27s
